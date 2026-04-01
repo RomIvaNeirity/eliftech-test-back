@@ -19,7 +19,7 @@ export class OrdersService {
       email: dto.email,
       phone: dto.phone,
       address: dto.address,
-      totalPrice: dto.totalPrice, // Додай це поле, якщо воно є в базі
+      totalPrice: dto.totalPrice,
     });
 
     for (const item of dto.items) {
@@ -36,7 +36,6 @@ export class OrdersService {
     return this.findOne(order.id);
   }
 
-  // Метод для історії замовлень
   async findHistory(email: string, phone: string) {
     return this.orderRepo.find({
       where: { email, phone },

@@ -27,6 +27,9 @@ export class Order {
   @Column()
   address: string;
 
+  @Column()
+  totalPrice: number;
+
   @CreateDateColumn()
   createdAt: Date;
 
