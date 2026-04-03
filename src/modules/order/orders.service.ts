@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable, NotFoundException, Req } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { CreateOrderDto } from './dto/create-order.dto';
@@ -14,10 +14,12 @@ export class OrdersService {
   ) {}
 
   async create(dto: CreateOrderDto) {
+    const cleanPhone = dto.phone.trim().replace(/ /g, '+');
+
     const order = await this.orderRepo.save({
       name: dto.name,
       email: dto.email,
-      phone: dto.phone,
+      phone: cleanPhone,
       address: dto.address,
       totalPrice: dto.totalPrice,
     });
@@ -37,8 +39,9 @@ export class OrdersService {
   }
 
   async findHistory(email: string, phone: string) {
+    const decodedPhone = phone.replace(/ /g, '+');
     return this.orderRepo.find({
-      where: { email, phone },
+      where: { email, phone: decodedPhone },
       relations: ['items', 'items.product'],
       order: { id: 'DESC' },
     });
